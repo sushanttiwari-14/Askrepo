@@ -14,7 +14,7 @@ from reposage.index import get_client, index_chunks
 from reposage.ingest import ingest_repo
 from reposage.retrieve import Retriever
 
-REPO = "D:/Tracker_improve"          # the repo the golden set is written for
+REPO = "."          # the repository described by the golden set
 AST_COLL = config.collection          # already indexed (AST) from earlier runs
 FIXED_COLL = "reposage_fixed"
 

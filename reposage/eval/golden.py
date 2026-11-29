@@ -1,4 +1,4 @@
-"""A hand-built golden set: natural-language questions about the Tracker repo,
+"""A hand-built golden set: natural-language questions about this repository,
 each paired with the source file(s) that genuinely answer it.
 
 This is the backbone of honest evaluation — without ground truth you can only
@@ -9,24 +9,14 @@ To eval a different repo, index it and rewrite this list for that codebase.
 """
 
 GOLDEN = [
-    {"q": "How is JWT authentication verified on protected routes?",
-     "files": {"middleware/auth.js"}},
-    {"q": "How are user passwords hashed and compared at login?",
-     "files": {"models/User.js"}},
-    {"q": "How are atomic transfers between accounts implemented?",
-     "files": {"controllers/accounts.js"}},
-    {"q": "How is a transaction's amount applied to an account balance?",
-     "files": {"controllers/transactions.js"}},
-    {"q": "What security middleware does the Express app use?",
-     "files": {"app.js"}},
-    {"q": "How do user registration and login endpoints work?",
-     "files": {"controllers/auth.js"}},
-    {"q": "How is spending summarised per category with an aggregation pipeline?",
-     "files": {"controllers/transactions.js"}},
-    {"q": "How does the React frontend store and persist the auth token?",
-     "files": {"client/src/context/AuthState.js"}},
-    {"q": "How are the transaction API routes defined and protected?",
-     "files": {"routes/transactions.js"}},
-    {"q": "How is the connection to MongoDB established?",
-     "files": {"config/db.js"}},
+    {"q": "How does repository ingestion select files and chunk code?", "files": {"reposage/ingest.py"}},
+    {"q": "How are oversized syntax nodes split?", "files": {"reposage/chunking.py"}},
+    {"q": "How are dense and sparse embeddings created?", "files": {"reposage/embeddings.py"}},
+    {"q": "How is the Qdrant collection created and populated?", "files": {"reposage/index.py"}},
+    {"q": "How does hybrid retrieval fuse dense and sparse results?", "files": {"reposage/retrieve.py"}},
+    {"q": "How are grounded answers generated and cited?", "files": {"reposage/generate.py"}},
+    {"q": "How does the agentic loop rewrite difficult questions?", "files": {"reposage/agentic.py"}},
+    {"q": "How does the web API return source citations?", "files": {"reposage/web.py"}},
+    {"q": "How are retrieval metrics calculated?", "files": {"reposage/eval/retrieval_eval.py"}},
+    {"q": "How is the model provider configured?", "files": {"reposage/config.py"}},
 ]
