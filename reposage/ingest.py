@@ -7,7 +7,11 @@ from .config import config
 
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "env",
              "dist", "build", ".next", "target", ".idea", ".vscode",
-             "qdrant_data", ".pytest_cache", ".mypy_cache", "site-packages"}
+             "qdrant_data", ".pytest_cache", ".mypy_cache", "site-packages",
+             ".cache"}
+
+SKIP_FILES = {".env", ".env.local", ".env.production", ".env.development",
+              "id_rsa", "id_ed25519"}
 
 SKIP_EXT = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".ico", ".svg", ".webp",
             ".pdf", ".zip", ".tar", ".gz", ".bin", ".exe", ".dll", ".so",
@@ -22,6 +26,8 @@ def iter_files(root: str) -> Iterator[str]:
         # prune skip-dirs in place so os.walk doesn't descend into them
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for fn in filenames:
+            if fn in SKIP_FILES or fn.endswith((".pem", ".key", ".p12", ".pfx")):
+                continue
             if os.path.splitext(fn)[1].lower() in SKIP_EXT:
                 continue
             yield os.path.join(dirpath, fn)
