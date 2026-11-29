@@ -2,8 +2,6 @@
 
 Askrepo answers questions about a codebase using source-aware retrieval. It parses supported languages into syntax-based chunks, indexes dense and BM25 sparse embeddings in Qdrant, and returns relevant file and line references. With an LLM key, it can generate cited answers. A FastAPI service and a small browser interface expose the same workflow.
 
-The project was developed collaboratively. This repository is independently maintained by Sushant Tiwari.
-
 ## Features
 
 - AST-aware chunking for Python, JavaScript, TypeScript, Java, Go, Rust, C/C++, Ruby, C#, and PHP, with text fallback for other files.
