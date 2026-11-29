@@ -1,6 +1,6 @@
 """The chunker's contract: it must keep whole functions/classes intact and tag
 each chunk with its enclosing symbol — that's the whole point of AST chunking."""
-from reposage.chunking import chunk_code
+from askrepo.chunking import chunk_code
 
 SAMPLE = '''\
 import os

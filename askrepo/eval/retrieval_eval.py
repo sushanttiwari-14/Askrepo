@@ -7,13 +7,13 @@ ground-truth file(s) show up, scoring three standard IR metrics:
 - MRR      : 1 / rank of the first correct file (0 if missed)     (ranking)
 - Recall@k : fraction of the question's correct files retrieved   (completeness)
 
-We run it under three retrieval modes so the numbers PROVE that hybrid beats
-either dense-only or sparse-only on this codebase.
+We run it under three retrieval modes to compare hybrid, dense-only, and
+sparse-only retrieval on this codebase.
 
-Run:  python -m reposage.eval.retrieval_eval
+Run:  python -m askrepo.eval.retrieval_eval
 """
-from reposage.eval.golden import GOLDEN
-from reposage.retrieve import Retriever
+from askrepo.eval.golden import GOLDEN
+from askrepo.retrieve import Retriever
 
 
 def evaluate(retriever: Retriever, mode: str, k: int = 8):
@@ -39,7 +39,7 @@ def main():
     for mode in ("sparse", "dense", "hybrid"):
         h, m, rc = evaluate(r, mode, k)
         print(f"{mode:<10}{h:>9.2f}{m:>9.3f}{rc:>11.2f}")
-    print("\n(higher is better; hybrid should match or beat the single-retriever rows)")
+    print("\n(higher is better; rankings depend on the indexed corpus and models)")
 
 
 if __name__ == "__main__":

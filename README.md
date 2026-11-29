@@ -1,6 +1,6 @@
-# RepoSage
+# Askrepo
 
-RepoSage answers questions about a codebase using source-aware retrieval. It parses supported languages into syntax-based chunks, indexes dense and BM25 sparse embeddings in Qdrant, and returns relevant file and line references. With an LLM key, it can generate cited answers. A FastAPI service and a small browser interface expose the same workflow.
+Askrepo answers questions about a codebase using source-aware retrieval. It parses supported languages into syntax-based chunks, indexes dense and BM25 sparse embeddings in Qdrant, and returns relevant file and line references. With an LLM key, it can generate cited answers. A FastAPI service and a small browser interface expose the same workflow.
 
 The project was developed collaboratively. This repository is independently maintained by Sushant Tiwari.
 
@@ -26,19 +26,19 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set `GEMINI_API_KEY` in `.env` for generated answers. Alternatively, set `REPOSAGE_LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. Leave both absent for retrieval-only use. `REPOSAGE_QDRANT_URL` connects to a Qdrant server; otherwise the local `qdrant_data/` directory is used. `REPOSAGE_INDEX_REPO` selects the repository indexed automatically by the web app. `REPOSAGE_SOURCE_BASE_URL` controls citation links; its default deployment value points to this repository. See `.env.example` for other model and chunking options. Never commit `.env`.
+Set `GEMINI_API_KEY` in `.env` for generated answers. Alternatively, set `ASKREPO_LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. Leave both absent for retrieval-only use. `ASKREPO_QDRANT_URL` connects to a Qdrant server; otherwise the local `qdrant_data/` directory is used. `ASKREPO_INDEX_REPO` selects the repository indexed automatically by the web app. `ASKREPO_SOURCE_BASE_URL` controls citation links; its default deployment value points to this repository. See `.env.example` for other model and chunking options. Never commit `.env`.
 
 ## Run
 
 ```bash
-python -m reposage.cli index .
-python -m reposage.cli stats
-python -m reposage.cli ask "How does hybrid retrieval work?"
-python -m reposage.cli ask "Compare chunking and retrieval" --agentic
-REPOSAGE_INDEX_REPO=. uvicorn reposage.web:app --host 127.0.0.1 --port 8000
+python -m askrepo.cli index .
+python -m askrepo.cli stats
+python -m askrepo.cli ask "How does hybrid retrieval work?"
+python -m askrepo.cli ask "Compare chunking and retrieval" --agentic
+ASKREPO_INDEX_REPO=. uvicorn askrepo.web:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. The first query can take longer while embedding models download and the repository is indexed. Docker is another option: `docker build -t reposage .` followed by `docker run --rm -p 7860:7860 -e GEMINI_API_KEY=... reposage` (omit the key for retrieval-only use).
+Open <http://127.0.0.1:8000>. The first query can take longer while embedding models download and the repository is indexed. Docker is another option: `docker build -t askrepo .` followed by `docker run --rm -p 7860:7860 -e GEMINI_API_KEY=... askrepo` (omit the key for retrieval-only use).
 
 ## API
 
@@ -53,9 +53,9 @@ curl -s http://127.0.0.1:8000/api/ask -H 'Content-Type: application/json' -d '{"
 
 ```bash
 python -m pytest tests
-python -m reposage.eval.retrieval_eval
-python -m reposage.eval.chunking_eval
-python -m reposage.eval.answer_eval
+python -m askrepo.eval.retrieval_eval
+python -m askrepo.eval.chunking_eval
+python -m askrepo.eval.answer_eval
 ```
 
 Run `index .` before retrieval and answer evaluations. The chunking evaluation builds a separate fixed-size baseline index. The answer evaluation requires an LLM key and incurs provider API usage. Evaluation scores depend on the indexed code, selected models, and available provider quota; run the scripts to obtain current results.

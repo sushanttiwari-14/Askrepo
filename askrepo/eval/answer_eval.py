@@ -10,15 +10,15 @@ These are the same dimensions RAGAS measures; we call the judge directly (Gemini
 to keep it fast, free, and fully transparent. Throttled + retried for free-tier
 rate limits. (Swapping in the `ragas` library later is a drop-in upgrade.)
 
-Run:  python -m reposage.eval.answer_eval
+Run:  python -m askrepo.eval.answer_eval
 """
 import re
 import time
 
-from reposage.config import config
-from reposage.eval.golden import GOLDEN
-from reposage.generate import answer, build_context, complete
-from reposage.retrieve import Retriever
+from askrepo.config import config
+from askrepo.eval.golden import GOLDEN
+from askrepo.generate import answer, build_context, complete
+from askrepo.retrieve import Retriever
 
 SUBSET = GOLDEN[:6]   # keep total LLM calls modest for the free tier
 SLEEP = 4             # spacing between calls (free-tier RPM is limited)

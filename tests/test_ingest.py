@@ -1,4 +1,4 @@
-from reposage.ingest import iter_files
+from askrepo.ingest import iter_files
 
 
 def test_repository_walk_excludes_secrets_and_caches(tmp_path):

@@ -2,7 +2,7 @@
 so we can do hybrid retrieval (fused with RRF) at query time.
 
 Local mode (QdrantClient(path=...)) needs zero infrastructure — great for dev.
-Set REPOSAGE_QDRANT_URL to point at a real server/cluster for production.
+Set ASKREPO_QDRANT_URL to point at a real server/cluster for production.
 
 `collection` is parameterised so the eval can build separate indexes (AST vs
 fixed-size chunking) and compare them.

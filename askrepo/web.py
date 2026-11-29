@@ -1,6 +1,6 @@
 """Phase 5 — FastAPI service + a minimal web UI.
 
-  uvicorn reposage.web:app --port 8000
+  uvicorn askrepo.web:app --port 8000
 
 GET  /              -> the single-page UI
 POST /api/ask       -> {question, agentic} -> {answer, sources, path}
@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 from .config import config
 
-app = FastAPI(title="RepoSage", description="Chat with a codebase — grounded, cited answers.")
+app = FastAPI(title="Askrepo", description="Chat with a codebase — grounded, cited answers.")
 
 _retriever = None
 
@@ -20,14 +20,14 @@ _retriever = None
 def get_retriever():
     """Lazy singleton — loads the embedding models on first request (not at import).
     On a fresh deploy, auto-index a repo if the collection is empty
-    (set REPOSAGE_INDEX_REPO), reusing THIS client so Qdrant's local-mode lock is
+    (set ASKREPO_INDEX_REPO), reusing THIS client so Qdrant's local-mode lock is
     never double-held."""
     global _retriever
     if _retriever is None:
         import os
         from .retrieve import Retriever
         _retriever = Retriever()
-        repo = os.getenv("REPOSAGE_INDEX_REPO")
+        repo = os.getenv("ASKREPO_INDEX_REPO")
         if repo:
             c = _retriever.client
             empty = (not c.collection_exists(config.collection)
@@ -96,7 +96,7 @@ def index():
 INDEX_HTML = """<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RepoSage — chat with a codebase</title>
+<title>Askrepo — chat with a codebase</title>
 <style>
   :root{--ink:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#6366f1;--violet:#8b5cf6;--bg:#f3f5fb}
   *{box-sizing:border-box} body{margin:0;font-family:Inter,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink)}
@@ -127,8 +127,8 @@ INDEX_HTML = """<!doctype html>
   .hint{color:var(--muted);font-size:12.5px;margin-top:14px}
 </style></head><body>
 <div class="wrap">
-  <header><div class="mark">🧙</div><div><h1>RepoSage</h1></div></header>
-  <p class="sub">This demo is indexed on <b>RepoSage's own source code</b> — ask about how <i>it</i> works. Answers are grounded in the actual source, with file:line citations.</p>
+  <header><div class="mark">🧙</div><div><h1>Askrepo</h1></div></header>
+  <p class="sub">This demo is indexed on <b>Askrepo's own source code</b> — ask about how <i>it</i> works. Answers are grounded in the actual source, with file:line citations.</p>
   <div class="card">
     <textarea id="q" placeholder="e.g. How does the AST chunker keep functions intact?"></textarea>
     <div class="examples">

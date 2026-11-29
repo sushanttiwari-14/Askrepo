@@ -13,7 +13,7 @@ from typing import List
 from .config import config
 from .retrieve import Hit
 
-SYSTEM = """You are RepoSage, an assistant that answers questions about a codebase.
+SYSTEM = """You are Askrepo, an assistant that answers questions about a codebase.
 
 Rules:
 - Answer ONLY using the provided code context below. Do not use outside knowledge

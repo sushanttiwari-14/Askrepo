@@ -1,9 +1,9 @@
 """Command-line entry point.
 
-  python -m reposage.cli index <repo_path>     # ingest + chunk + index a repo
-  python -m reposage.cli stats                  # show what's indexed
-  python -m reposage.cli ask "<question>"            # hybrid-retrieve and answer
-  python -m reposage.cli ask "<question>" --agentic  # route hard queries through self-RAG
+  python -m askrepo.cli index <repo_path>     # ingest + chunk + index a repo
+  python -m askrepo.cli stats                  # show what's indexed
+  python -m askrepo.cli ask "<question>"            # hybrid-retrieve and answer
+  python -m askrepo.cli ask "<question>" --agentic  # route hard queries through self-RAG
 """
 import sys
 import time

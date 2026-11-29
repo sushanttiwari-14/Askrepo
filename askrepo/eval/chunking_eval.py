@@ -5,18 +5,18 @@ Builds two indexes from the SAME repo (AST = ours, vs a fixed-size baseline) and
 evaluates both on the golden set. Shares ONE Qdrant client + embedder, because
 Qdrant local mode locks the on-disk store to a single client per process.
 
-Run:  python -m reposage.eval.chunking_eval
+Run:  python -m askrepo.eval.chunking_eval
 """
-from reposage.config import config
-from reposage.embeddings import Embedder
-from reposage.eval.retrieval_eval import evaluate
-from reposage.index import get_client, index_chunks
-from reposage.ingest import ingest_repo
-from reposage.retrieve import Retriever
+from askrepo.config import config
+from askrepo.embeddings import Embedder
+from askrepo.eval.retrieval_eval import evaluate
+from askrepo.index import get_client, index_chunks
+from askrepo.ingest import ingest_repo
+from askrepo.retrieve import Retriever
 
 REPO = "."          # the repository described by the golden set
 AST_COLL = config.collection          # already indexed (AST) from earlier runs
-FIXED_COLL = "reposage_fixed"
+FIXED_COLL = "askrepo_fixed"
 
 
 def main():
