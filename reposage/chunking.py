@@ -16,10 +16,8 @@ THE ALGORITHM (cAST):
 4. If an oversize node is a leaf, fall back to line-window splits.
 Each chunk carries metadata: file path, language, line range, enclosing symbol.
 
-NOTE on the binding: tree-sitter-language-pack (1.8.x) exposes a method-style API
-(parse(str); tree.root_node(); node.kind(); node.child(i); node.start_byte()),
-so accessors are *called*. Line numbers are derived from UTF-8 byte offsets here,
-which is binding-independent and robust.
+The current tree-sitter bindings parse UTF-8 bytes and expose node positions
+and types as properties. Line numbers are derived from UTF-8 byte offsets.
 """
 import bisect
 import os
@@ -68,23 +66,23 @@ def lang_for(path: str) -> Optional[str]:
 
 
 def _children(node) -> list:
-    return [node.child(i) for i in range(node.child_count())]
+    return [node.child(i) for i in range(node.child_count)]
 
 
 def _symbol_name(src: bytes, node, lang: str) -> Optional[str]:
     """Pull the identifier out of a symbol-defining node (function/class name)."""
-    if node.kind() not in SYMBOL_NODES.get(lang, set()):
+    if node.type not in SYMBOL_NODES.get(lang, set()):
         return None
     name_node = node.child_by_field_name("name")
     if name_node is not None:
-        return src[name_node.start_byte():name_node.end_byte()].decode("utf-8", "ignore")
+        return src[name_node.start_byte:name_node.end_byte].decode("utf-8", "ignore")
     return None
 
 
 def chunk_code(source: str, file_path: str, language: str, max_chars: int) -> List[Chunk]:
     parser = get_parser(language)
     src = source.encode("utf-8")
-    root = parser.parse(source).root_node()   # parse() takes str; root_node() is a method
+    root = parser.parse(src).root_node
 
     # byte offset -> 0-indexed line, via newline byte positions
     newline_pos = [i for i, b in enumerate(src) if b == 0x0A]
@@ -105,8 +103,8 @@ def chunk_code(source: str, file_path: str, language: str, max_chars: int) -> Li
 
     def line_split(node, symbol):
         """Last resort: a leaf bigger than the cap -> split it into line windows."""
-        sb = node.start_byte()
-        text = src[sb:node.end_byte()].decode("utf-8", "ignore")
+        sb = node.start_byte
+        text = src[sb:node.end_byte].decode("utf-8", "ignore")
         base = row_of(sb)
         lines = text.splitlines(keepends=True)
         cur, cur_len, seg_start = [], 0, 0
@@ -128,14 +126,14 @@ def chunk_code(source: str, file_path: str, language: str, max_chars: int) -> Li
         def flush():
             nonlocal buf
             if buf:
-                add_span(buf[0].start_byte(), buf[-1].end_byte(), inherited_symbol)
+                add_span(buf[0].start_byte, buf[-1].end_byte, inherited_symbol)
                 buf = []
 
         for n in nodes:
             sym = _symbol_name(src, n, language)
             # qualify nested names, e.g. methods become "Calculator.multiply"
             full_sym = f"{inherited_symbol}.{sym}" if (inherited_symbol and sym) else (sym or inherited_symbol)
-            size = n.end_byte() - n.start_byte()
+            size = n.end_byte - n.start_byte
 
             if size > max_chars:
                 flush()
@@ -149,11 +147,11 @@ def chunk_code(source: str, file_path: str, language: str, max_chars: int) -> Li
             if sym is not None:
                 # a definition that fits -> give it its own chunk
                 flush()
-                add_span(n.start_byte(), n.end_byte(), full_sym)
+                add_span(n.start_byte, n.end_byte, full_sym)
                 continue
 
             # non-definition node -> greedily merge with neighbours under the cap
-            if buf and (n.end_byte() - buf[0].start_byte()) > max_chars:
+            if buf and (n.end_byte - buf[0].start_byte) > max_chars:
                 flush()
             buf.append(n)
         flush()
